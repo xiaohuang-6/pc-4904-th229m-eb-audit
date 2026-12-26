@@ -1,0 +1,56 @@
+{
+  "id": "PC-004904",
+  "no": 4904,
+  "title": "Accurate electronic-structure calculation of the electronic-bridge decay ratio in singly charged thorium-229m",
+  "summary": "Calculate the electronic-bridge contribution to the decay of the 8.3557 eV thorium-229 nuclear isomer in electronic-ground-state Th⁺, whose initial electronic angular…",
+  "statement": "Calculate the electronic-bridge contribution to the decay of the 8.3557 eV thorium-229 nuclear isomer in electronic-ground-state Th⁺, whose initial electronic angular momentum is J = 3/2. Direct internal conversion into the continuum is energetically closed for this initial state. In radiative electronic-bridge decay the nucleus couples through the hyperfine interaction to electronic states that participate in emission of a photon. Predicted rates depend strongly on the energies, angular momenta and matrix elements of nearby intermediate electronic levels. Use relativistic many-body theory and spectroscopic level assignments where available to calculate the bridge decay rate and its uncertainty. Compare the total predicted decay rate with the measured half-life of 0.46(8) s, or equivalently with λ_Th⁺/λ_γ = 2.9(10) × 10³ when the measured Th³⁺ decay rate is used for λ_γ. Assess whether this bridge contribution quantitatively accounts for the observed enhancement.",
+  "field": "atomic_molecular",
+  "sub": "quantum-chemistry",
+  "also": [
+    "nuclear",
+    "quantum_physics"
+  ],
+  "tags": [
+    "thorium-229m nuclear isomer",
+    "electronic bridge process",
+    "relativistic atomic structure",
+    "actinide ions",
+    "configuration interaction",
+    "hyperfine coupling"
+  ],
+  "type": "computational_prediction",
+  "status": "open",
+  "recently_solved": false,
+  "year": 2025,
+  "evidence": "E3",
+  "tier": "research_frontier",
+  "checked": "2026-12-01",
+  "sources": [
+    {
+      "venue": "Phys. Rev. A 111, L041103 (2025)",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2502.12028",
+      "role": "posed"
+    },
+    {
+      "title": "Lifetime of the singly charged $^{229}$Th nuclear isomer",
+      "venue": "Nat. Phys. 22, 832-837 (2026)",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2610.31009",
+      "role": "restated as open"
+    }
+  ],
+  "verification": "expert",
+  "settled": [
+    {
+      "text": "Determines the experimental benchmark R = 2.9(10)e3 from T_{1/2}(229mTh+) = 0.46(8) s while restating the nearly three-order-of-magnitude theoretical uncertainty as an open challenge.",
+      "url": "https://arxiv.org/abs/2610.31009",
+      "locator": ""
+    }
+  ],
+  "still_open": "Calculate the electronic-bridge contribution to the decay of the 8.3557 eV thorium-229 nuclear isomer in electronic-ground-state Th⁺, whose initial electronic angular momentum is J = 3/2.",
+  "still_open_source": {
+    "url": "https://arxiv.org/abs/2610.31009",
+    "locator": "Main text (Discussion of the 229mTh+ half-life and future prospects), p. 10"
+  }
+}

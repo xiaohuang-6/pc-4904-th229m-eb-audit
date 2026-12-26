@@ -1,0 +1,8 @@
+{"step":1,"event":"duplicate_check","detail":"Checked OpenRSI-Foundation/physics-commons issues (--state all) and live commons_contributions.json: 0 existing solutions for PC-4904"}
+{"step":2,"event":"primary_sources_fetched","detail":"Opened arXiv:2502.12028 (LaTeX), arXiv:2610.31009v1 (PDF), arXiv:0911.3690 (LaTeX), arXiv:1002.2460 (LaTeX), arXiv:1902.09256 (LaTeX)"}
+{"step":3,"event":"primary_tables_extracted","detail":"Extracted PF2010 (107 rows: GS + 106 excited), Meier2019 (210 levels), DF2025 Tab I (9 rows) and Tab II (36 rows)"}
+{"step":4,"event":"archive_packaged","detail":"Lossless gzip -9 -n compression of results_0..3.json with SHA-256 roundtrip verification in data/archive_manifest.json; original batch submission script omitted"}
+{"step":5,"event":"theorem1_phase_discovery","detail":"Brute-force magnetic-substate sum at 80 dps caught omitted (-1)^(K+1) phase for even K=2 in arXiv:0911.3690 Eq. (G12); corrected to (-1)^(Jt+Jn+K+1)"}
+{"step":6,"event":"theorems_certified","detail":"certify_theorems.py PASS on compute node: Thm1 max_rel_err_total=3.29783e-81, Thm2 Arb rad<3e-80 & ibp_err=0.0 & ratio_norm_err=2.42e-28, Thm3 two-lvl coeffs verified, Thm4 PF2010/DF2025/Meier2019/Shigekawa2026 audited"}
+{"step":7,"event":"hpc_audit_completed","detail":"run_hpc_audit.py completed in 33.91 s on 128 CPU cores: Part A 4096/4096 bit-identical replay (max_rel_err=0.0), Part B convergence & p99 jitter, Part C fixed vs wrong J_n sweep, Part D Poisson/GOE/GUE RMT, Part E 200k real-spectrum MC + 1M ratio MC"}
+{"step":8,"event":"package_built_and_verified","detail":"Built README.md, proof.md, log.md, summary.json, verify.sh, verify.py (14/14 tamper tests), manifest.json, check_output.txt"}

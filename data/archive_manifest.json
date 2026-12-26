@@ -1,0 +1,64 @@
+{
+  "pc": "PC-004904",
+  "entries": [
+    {
+      "path": "archive/solve.py",
+      "bytes": 1543,
+      "sha256": "5d220de0d461f7a9cd90dfe51dafd78e13de33bc12bf624d004316f8ec00c220"
+    },
+    {
+      "path": "archive/README.md",
+      "bytes": 788,
+      "sha256": "4c055495097fbb55424805ba5a1d51328085250a92a817970c1eadbdbc83f741"
+    },
+    {
+      "path": "archive/problem.json",
+      "bytes": 2976,
+      "sha256": "2a26157d80e6d02ae81fb07c54fd10296dfdc4e91e2cf5e74f845edc4b3c64e5"
+    },
+    {
+      "path": "archive/results_0.json.gz",
+      "gz_bytes": 194913,
+      "gz_sha256": "27c48c42a178e50ef201e79ba050835bdc9433360a7c8ab0730772607e6fc71e",
+      "raw_bytes": 559546,
+      "raw_sha256": "1c4eabcd8e7ac3759841fd53bc89dc28f3049545da584d073a638e60369f6232",
+      "pc": 4904,
+      "task": 0,
+      "target": 1024,
+      "n_rows": 1024
+    },
+    {
+      "path": "archive/results_1.json.gz",
+      "gz_bytes": 255867,
+      "gz_sha256": "089de79d01c04a63ba204d90968533dd3a157f2ccd1e4247a84d2b59a957db86",
+      "raw_bytes": 663689,
+      "raw_sha256": "a340e42dda891447937307039ec049472b43dbbb132a73468c5a126dac343b97",
+      "pc": 4904,
+      "task": 1,
+      "target": 1024,
+      "n_rows": 1024
+    },
+    {
+      "path": "archive/results_2.json.gz",
+      "gz_bytes": 254886,
+      "gz_sha256": "f5b0acc82642ad6e1d3ece0e21972f538164f5351851257a805c5412fd220677",
+      "raw_bytes": 658158,
+      "raw_sha256": "c1abcf43d58ba45b4abd54de491375cdeb43066e235c0e9a15d1f119a2b40c3f",
+      "pc": 4904,
+      "task": 2,
+      "target": 1024,
+      "n_rows": 1024
+    },
+    {
+      "path": "archive/results_3.json.gz",
+      "gz_bytes": 253662,
+      "gz_sha256": "2f52b9e39056164b94ded706e6490741e7b6736994c83027d4778259cd8da05f",
+      "raw_bytes": 654963,
+      "raw_sha256": "e99f6c4cd15718887ea6d8ecaff0ddea440162490784e226d8c86da011bb08f3",
+      "pc": 4904,
+      "task": 3,
+      "target": 1024,
+      "n_rows": 1024
+    }
+  ]
+}

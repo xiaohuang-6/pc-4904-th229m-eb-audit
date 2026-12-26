@@ -1,0 +1,20 @@
+# Engineering & Compute Log (PC-4904)
+
+All cluster accounts, node hostnames, job IDs, and local filesystem paths are redacted.
+
+1. **Duplicate check:** Confirmed zero existing solution issues for `PC-4904` in `OpenRSI-Foundation/physics-commons` (`--state all`) and zero entries in live `commons_contributions.json`.
+2. **Primary-source retrieval:** Downloaded and inspected full sources for `arXiv:2502.12028` (LaTeX), `arXiv:2610.31009v1` (PDF text extracted), `arXiv:0911.3690` (LaTeX), `arXiv:1002.2460` (LaTeX), and `arXiv:1902.09256` (LaTeX). Extracted clean JSON datasets for `PF2010` (106 excited states + GS), `Meier 2019` (210 levels), `DF2025` Table I (9 rows), and `DF2025` Table II (36 rows).
+3. **Archive packaging:** Losslessly compressed `results_0..3.json` with `gzip -9 -n`, verified exact roundtrip SHA-256 against the originals in `data/archive_manifest.json`, and omitted the original batch submission script from the public repo.
+4. **Theorem certification (compute node, 1 CPU core, 80-dps `mpmath` + `python-flint` + `SymPy`):**
+   - Caught and fixed `int(Rational(3,2))` truncation in `2*int(Jn)+1` (replaced with `int(2*Jn+1)`).
+   - Caught and fixed spurious `(2K+1)` multiplier on `bf_*` in Theorem 1.
+   - Caught and fixed a factor-of-2 in `f_ratio_c2` (`1/pi^2` for `C_1^2/C_2^2`) and replaced direct quadrature near `y=1` with the exact substitution `y = exp(-t)` (`t/(2*pi^2*sinh(t/2))`, error `0.0`).
+   - Replaced oscillatory `mp.quad` on `[0.15, inf]` with `mp.quadosc` (`ibp_err = 0.0`).
+   - Discovered and fixed the omitted `(-1)^{K+1}` phase in `arXiv:0911.3690` Eq. `(G12)` for even `K=2` (E2) in the Varshalovich convention; final brute-force magnetic-substate certification hit `max_rel_err_total = 3.29783e-81`.
+5. **Full HPC audit & convergence suite (128-core CPU node, `33.91 s` total):**
+   - Part A: replayed all `4,096` archived rows (`4,096/4,096` bit-for-bit identical, `max_rel_err = 0.0`, `3.17 s`).
+   - Part B: `L in {128, 512, 2048}` and `N` up to `65,536` convergence checks + 200-replicate `p99` jitter check (`6.15 s`).
+   - Part C: 100-point grid comparing repaired incoherent-over-$J_n$ solver vs. erroneous coherent sum (`gamma` extended to `1e-9 eV`, `error` extended to `0.37 eV`) + `L=512, N=65536` precision check (`13.66 s`).
+   - Part D: unfolded `128x128` Poisson (`65,536`), GOE (`32,768`), and GUE (`16,384`) RMT tests (`2.60 s`).
+   - Part E: 200,000-trial real-spectrum `Meier 2019` + `PF2010` Monte Carlo (3 error modes) + 1,000,000-draw `Shigekawa 2026` ratio MC (`8.32 s`).
+6. **Verification gates:** Double local `verify.sh`, byte-identity vs `check_output.txt`, `14/14` tamper suite, `PYC_COUNT=0`, `LEAK_HITS=0` (plain + decompressed `.gz`), balanced `$` check, clean-clone remote replay, and HTTP 200 checks.

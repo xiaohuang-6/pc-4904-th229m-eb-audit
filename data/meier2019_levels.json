@@ -1,0 +1,2117 @@
+{
+  "source": "arXiv:1902.09256 (Phys. Rev. A 99, 052514, 2019), Table II (tab:newlevelsshort)",
+  "count": 210,
+  "n_new": 166,
+  "n_updated": 1,
+  "n_hs2013": 43,
+  "rows": [
+    {
+      "E_cm": 58875.5,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 59387.1,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 59477.4,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 59803.0,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 60380.1,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 60618.6,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 60721.3,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 61032.4,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 61388.0,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 61428.6,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 61726.3,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 61963.6,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 62307.2,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 62373.8,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 62477.0,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 62560.1,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 62562.2,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 62753.1,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 62873.11,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 63257.5,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 63268.9,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 63298.4,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 63557.7,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 63680.29,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 64107.51,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 64122.0,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 64150.3,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 64368.24,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 64442.11,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 64560.4,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 64813.7,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 64860.4,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 64887.8,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 64920.1,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 65037.7,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 65144.4,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 65191.1,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 65730.4,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 65738.54,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_updated"
+    },
+    {
+      "E_cm": 65753.45,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 65799.6,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 65910.0,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 65946.9,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 66052.0,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 66141.2,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 66324.52,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 66333.7,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 66388.81,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 66429.64,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 66558.0,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 66609.0,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 66666.96,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 66702.9,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 66831.1,
+      "sigma_cm": 0.2,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 66855.6,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 67066.2,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Herrera-Sancho2013"
+    },
+    {
+      "E_cm": 67154.05,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 67177.76,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 67378.61,
+      "sigma_cm": 0.19,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 67509.63,
+      "sigma_cm": 0.17,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 67577.71,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 67657.3,
+      "sigma_cm": 0.18,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 67737.62,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 67803.24,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 67843.31,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 67866.1,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68033.33,
+      "sigma_cm": 0.21,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68088.03,
+      "sigma_cm": 0.17,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68278.65,
+      "sigma_cm": 0.2,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68497.88,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68564.19,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68598.83,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68752.06,
+      "sigma_cm": 0.17,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68812.64,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68898.67,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 68921.3,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 69582.93,
+      "sigma_cm": 0.17,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 70036.57,
+      "sigma_cm": 0.17,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 70602.32,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 70618.4,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 70747.82,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 70924.75,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71038.37,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71043.67,
+      "sigma_cm": 0.15,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71148.96,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71153.87,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71278.32,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71309.24,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71345.59,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71457.82,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71543.05,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71544.12,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71595.39,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 - 5/2",
+      "allowed_J": [
+        0.5,
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71648.63,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 - 5/2",
+      "allowed_J": [
+        0.5,
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71682.08,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71704.43,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71893.76,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71980.22,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 71995.47,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72027.87,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72070.57,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72183.47,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72195.77,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72353.67,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72395.99,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72403.45,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72437.78,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72443.68,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72612.99,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72624.83,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72644.97,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72711.86,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72748.31,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72756.38,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72849.84,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72904.32,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72937.01,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 72967.3,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73007.8,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73141.86,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73171.82,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73225.52,
+      "sigma_cm": 0.17,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73245.52,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73314.63,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73349.33,
+      "sigma_cm": 0.18,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73427.59,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73486.18,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73506.2,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73514.42,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73571.4,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73637.54,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73717.33,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73720.66,
+      "sigma_cm": 0.19,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73856.76,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 73927.39,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74015.17,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74035.55,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74041.31,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74077.59,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 - 5/2",
+      "allowed_J": [
+        0.5,
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74159.76,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74195.13,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74201.68,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74255.11,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74328.9,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74396.4,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74461.06,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74503.38,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74554.39,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74642.51,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74646.94,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74781.76,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74823.59,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 74881.76,
+      "sigma_cm": 0.17,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75009.01,
+      "sigma_cm": 0.18,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75058.06,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75108.36,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75129.42,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 - 5/2",
+      "allowed_J": [
+        0.5,
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75172.74,
+      "sigma_cm": 0.19,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75324.44,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75380.56,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75434.83,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75553.7,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75568.8,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75613.54,
+      "sigma_cm": 0.17,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75690.72,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75783.69,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75840.96,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75889.36,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75950.56,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 75966.37,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76122.62,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76157.73,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76158.83,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76169.3,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 - 5/2",
+      "allowed_J": [
+        0.5,
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76227.32,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 - 5/2",
+      "allowed_J": [
+        0.5,
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76371.41,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76445.96,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76508.84,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76521.57,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76552.6,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76616.44,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76788.94,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76895.4,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76954.26,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 76999.66,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77069.42,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77154.88,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 - 5/2",
+      "allowed_J": [
+        0.5,
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77185.31,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77208.86,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77278.24,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77295.28,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77311.25,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77429.2,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77506.72,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 - 5/2",
+      "allowed_J": [
+        0.5,
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77668.89,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77715.95,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77914.52,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 77992.06,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78004.65,
+      "sigma_cm": 0.16,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78079.15,
+      "sigma_cm": 0.16,
+      "J_str": "3/2 or 5/2",
+      "allowed_J": [
+        1.5,
+        2.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78106.22,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78147.89,
+      "sigma_cm": 0.17,
+      "J_str": "3/2 - 7/2",
+      "allowed_J": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78311.97,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78365.42,
+      "sigma_cm": 0.17,
+      "J_str": "3/2",
+      "allowed_J": [
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78486.07,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78643.42,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78671.36,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78746.08,
+      "sigma_cm": 0.16,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 78780.27,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    },
+    {
+      "E_cm": 79056.55,
+      "sigma_cm": 0.17,
+      "J_str": "1/2 or 3/2",
+      "allowed_J": [
+        0.5,
+        1.5
+      ],
+      "origin": "Meier2019_new"
+    }
+  ]
+}

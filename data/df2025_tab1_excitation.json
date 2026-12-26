@@ -1,0 +1,107 @@
+{
+  "source": "arXiv:2502.12028 (Phys. Rev. A 111, L041103, 2025), Table I (t:beta)",
+  "E_t_cm": 36390.53,
+  "omega_N_cm": 67393.34,
+  "count": 9,
+  "rows": [
+    {
+      "row": 1,
+      "E_n_cm": 73637.54,
+      "J_n_str": "3/2 or 5/2",
+      "E_s_cm": 6244.29,
+      "J_s": 0.5,
+      "omega_2_cm": 37247.1,
+      "Delta_cm": -0.09,
+      "beta_mean": 5500000.0,
+      "beta_median": 160000.0
+    },
+    {
+      "row": 2,
+      "E_n_cm": 73637.54,
+      "J_n_str": "3/2 or 5/2",
+      "E_s_cm": 6244.29,
+      "J_s": 0.5,
+      "omega_2_cm": 37247.1,
+      "Delta_cm": -0.09,
+      "beta_mean": 12000.0,
+      "beta_median": 660.0
+    },
+    {
+      "row": 3,
+      "E_n_cm": 74396.4,
+      "J_n_str": "3/2 or 5/2",
+      "E_s_cm": 7001.42,
+      "J_s": 1.5,
+      "omega_2_cm": 38004.23,
+      "Delta_cm": 1.64,
+      "beta_mean": 25000.0,
+      "beta_median": 800.0
+    },
+    {
+      "row": 4,
+      "E_n_cm": 76788.94,
+      "J_n_str": "1/2 or 3/2",
+      "E_s_cm": 9400.96,
+      "J_s": 2.5,
+      "omega_2_cm": 40403.77,
+      "Delta_cm": -5.36,
+      "beta_mean": 56000.0,
+      "beta_median": 700.0
+    },
+    {
+      "row": 5,
+      "E_n_cm": 76895.4,
+      "J_n_str": "3/2",
+      "E_s_cm": 9400.96,
+      "J_s": 2.5,
+      "omega_2_cm": 40403.77,
+      "Delta_cm": 101.1,
+      "beta_mean": 3000.0,
+      "beta_median": 4.0
+    },
+    {
+      "row": 6,
+      "E_n_cm": 76445.96,
+      "J_n_str": "1/2 or 3/2",
+      "E_s_cm": 9061.1,
+      "J_s": 2.5,
+      "omega_2_cm": 40063.91,
+      "Delta_cm": -8.48,
+      "beta_mean": 7100.0,
+      "beta_median": 24.0
+    },
+    {
+      "row": 7,
+      "E_n_cm": 76508.84,
+      "J_n_str": "3/2 - 7/2",
+      "E_s_cm": 9061.1,
+      "J_s": 2.5,
+      "omega_2_cm": 40063.91,
+      "Delta_cm": 54.4,
+      "beta_mean": 1100.0,
+      "beta_median": 4.0
+    },
+    {
+      "row": 8,
+      "E_n_cm": 68921.3,
+      "J_n_str": "3/2 or 5/2",
+      "E_s_cm": 1521.9,
+      "J_s": 2.5,
+      "omega_2_cm": 32524.71,
+      "Delta_cm": 6.06,
+      "beta_mean": 2600.0,
+      "beta_median": 28.0
+    },
+    {
+      "row": 9,
+      "E_n_cm": 75840.96,
+      "J_n_str": "3/2 or 5/2",
+      "E_s_cm": 8460.35,
+      "J_s": 2.5,
+      "omega_2_cm": 39463.16,
+      "Delta_cm": -12.73,
+      "beta_mean": 5900.0,
+      "beta_median": 94.0
+    }
+  ]
+}
