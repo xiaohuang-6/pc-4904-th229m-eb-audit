@@ -171,6 +171,7 @@
       }
     ],
     "pf2010_empirical_Rn_stats": {
+      "channel_note": "Single odd-parity final state 5f 7s^2 (J_f=5/2, 4490 cm^-1) only; not total Th+ EB rate",
       "n_excited_levels": 106,
       "min_au": 1e-08,
       "max_au": 0.2,
@@ -186,9 +187,7 @@
         "p99": 0.09800000000000011
       },
       "log10_mean": -3.5367159307711904,
-      "log10_std": 1.4248328414550715,
-      "frac_exceeding_req_Jn32_7p82e4": 0.4528301886792453,
-      "frac_exceeding_req_Jn52_1p17e3": 0.3490566037735849
+      "log10_std": 1.4248328414550715
     },
     "df2025_tab1_max_delta_err_cm": 0.0,
     "df2025_tab1_max_omega2_err_cm": 0.0,
@@ -221,6 +220,42 @@
     ],
     "df2025_tab2_frac_within_1sigma_Rexp": 0.1111111111111111,
     "df2025_tab2_frac_within_2sigma_Rexp": 0.3055555555555556,
+    "df2026_candidates_and_spectra": {
+      "source": "arXiv:2612.37922 (V. A. Dzuba and V. V. Flambaum, Dec 2026), Tables 1-3",
+      "n_candidates": 6,
+      "R_AB_range": [
+        2544,
+        4660
+      ],
+      "R_A_range": [
+        2041,
+        4288
+      ],
+      "df2025_R_cross_match": "6/6 EXACT",
+      "tab2_Jn32_strong_lines": 28,
+      "tab2_Jn32_Ef_min_max_cm": [
+        11725.43,
+        37130.34
+      ],
+      "tab2_Jn32_listed_frac_of_R_AB": [
+        0.8732,
+        0.8788
+      ],
+      "tab3_Jn52_strong_lines": 22,
+      "tab3_Jn52_Ef_min_max_cm": [
+        6168.36,
+        34986.61
+      ],
+      "tab3_Jn52_listed_frac_of_R_AB": [
+        0.7775,
+        0.7584,
+        0.6126,
+        0.5307
+      ],
+      "contains_4490cm_above_1pct": false,
+      "R_exp_CaF2": "3.78(67)e3",
+      "R_exp_ThIV": "3.04(+1.41/-0.84)e3"
+    },
     "meier2019_total_levels": 210,
     "meier2019_bins": {
       "60000-65000_cm": {
@@ -269,13 +304,7 @@
       "solvepy_2899_rel_diff_from_Rexp": "-0.0143400",
       "solvepy_2899_zscore": "-0.0420043"
     },
-    "single_pole_Rn_required_for_67378p61": {
-      "final_state": "5f 7s^2, J_f=5/2, E_f=4490 cm^-1 (arXiv:1902.09256 Sec. III)",
-      "Jn_3_2_Rn_au": "0.00078204003",
-      "Jn_3_2_sigma_au": "0.00026698351",
-      "Jn_5_2_Rn_au": "0.0011730600",
-      "Jn_5_2_sigma_au": "0.00040047527"
-    },
+    "withdrawn_single_final_state_5f7s2_notice": "Single-final-state (5f 7s^2, 4490 cm^-1) R_n inversion and real-spectrum Th+ MC rate figures were withdrawn after checking DF2025 Table II partial-J_f branching and arXiv:2612.37922 Tables 2-3 (which omit 4490 cm^-1 above 0.01*R). Multi-final-state matrix elements are not published in PF2010.",
     "solvepy_error_gap": {
       "df2025_theory_err_cm": 3000,
       "df2025_theory_err_ev": "0.37195260",

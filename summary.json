@@ -8,7 +8,6 @@
   "archived_iso_coh_med_over_rho2": "1.160766",
   "archived_iso_inc_med_over_rho2": "1.616986",
   "archived_p99_cv_across_tasks_med": "0.388908",
-  "archived_req_norm_p99_vs_2899_p5_err": "0.945061",
   "archived_window_boundary_ratio": "0.15625",
   "df2025_theory_over_solvepy_max_err": "37.1953",
   "thm1_max_rel_err_total": "3.29783e-81",
@@ -44,6 +43,12 @@
     266.0,
     131000.0
   ],
+  "df2026_candidates": 6,
+  "df2026_R_AB_range": [
+    2544,
+    4660
+  ],
+  "df2026_4490cm_above_1pct": false,
   "shigekawa2026_R_exp": "2941.18 +/- 1004.10",
   "shigekawa2026_asym_R_median_68ci": [
     3085.06,
@@ -51,9 +56,6 @@
     4428.66
   ],
   "solvepy_2899_zscore": "-0.0420043",
-  "single_pole_Rn_req_Jn32_au": "0.00078204",
-  "single_pole_Rn_req_Jn52_au": "0.00117306",
-  "real_mc_67378_dom_gt50_exp": "0.42746",
-  "real_mc_67378_dom_gt50_err3000": "0.008075",
-  "tamper_tests_rejected": "14/14"
+  "single_final_state_5f7s2_figures": "withdrawn",
+  "tamper_tests_rejected": "15/15"
 }

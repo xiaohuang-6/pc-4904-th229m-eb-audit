@@ -56,10 +56,9 @@ def _verify_archive_audit_and_replay(root: pathlib.Path, shards: dict[int, dict]
     sys.path.insert(0, str(root))
     import solve_fixed as sf  # noqa: E402
 
-    # Check schema and finiteness across all 4,096 rows, plus percentile-reversal gap & window ratio
+    # Check schema and finiteness across all 4,096 rows
     total_rows = 0
     iso_coh, iso_inc = [], []
-    p1_p5_errs = []
     for t in range(4):
         s = shards[t]
         assert sorted(int(k) for k in s.keys()) == list(range(1024))
@@ -71,7 +70,6 @@ def _verify_archive_audit_and_replay(root: pathlib.Path, shards: dict[int, dict]
             if v["gamma"] * v["rho"] < 1e-4:
                 iso_coh.append(v["coherent"][2] / (v["rho"] ** 2))
                 iso_inc.append(v["incoherent"][2] / (v["rho"] ** 2))
-            p1_p5_errs.append(abs(v["required_normalization"][5] - 2899.0 / v["coherent"][0]) / v["required_normalization"][5])
     assert total_rows == 4096
 
     # Independent deterministic replay of 12 representative points spanning all 4 tasks
@@ -96,7 +94,6 @@ def _verify_archive_audit_and_replay(root: pathlib.Path, shards: dict[int, dict]
         "rows": total_rows,
         "iso_coh_mean": float(np.mean(iso_coh)),
         "iso_inc_mean": float(np.mean(iso_inc)),
-        "p99_p5_err": float(np.mean(p1_p5_errs)),
         "hpc": hpc,
     }
 
@@ -206,15 +203,24 @@ def _verify_thm3(root: pathlib.Path, hpc: dict) -> str:
     return tc["two_level_prob_at_d0p01"]["goe_over_poisson"]
 
 
-def _verify_thm4(root: pathlib.Path) -> tuple[int, int, str]:
+def _verify_thm4(root: pathlib.Path) -> tuple[int, int, int, str]:
     tc = json.loads((root / "data" / "theorems_cert.json").read_text())["theorem_4"]
     pf = json.loads((root / "data" / "pf2010_levels.json").read_text())
     meier = json.loads((root / "data" / "meier2019_levels.json").read_text())
     df1 = json.loads((root / "data" / "df2025_tab1_excitation.json").read_text())
     df2 = json.loads((root / "data" / "df2025_tab2_decay.json").read_text())
+    df26 = json.loads((root / "data" / "df2026_candidates.json").read_text())
     assert len(pf["rows"]) == 107 and sum(1 for r in pf["rows"] if r["E_exp_cm"] != 0) == 106
     assert len(meier["rows"]) == 210
     assert len(df1["rows"]) == 9 and len(df2["rows"]) == 36
+    assert len(df26["candidates_tab1"]) == 6
+    assert len(df26["tab2_Jn32_rows"]) == 28 and len(df26["tab3_Jn52_rows"]) == 22
+    assert all(abs(r["E_f_cm"] - 4490.0) > 1000.0 for r in df26["tab2_Jn32_rows"])
+    assert all(abs(r["E_f_cm"] - 4490.0) > 1000.0 for r in df26["tab3_Jn52_rows"])
+    # Cross-match DF2026 Table 1 R_DF2025 column against DF2025 Table II
+    df2_lookup = {(r["J_n"], r["N"]): r["R_sum"] for r in df2["rows"]}
+    for c in df26["candidates_tab1"]:
+        assert df2_lookup[(c["J_n"], c["N"])] == float(c["R_DF2025"])
     # Verify DF2025 Tab II partial sums match printed Sum within 0.1%
     for r in df2["rows"]:
         rel = abs(sum(r["partial_Jf"]) - r["R_sum"]) / r["R_sum"]
@@ -223,33 +229,36 @@ def _verify_thm4(root: pathlib.Path) -> tuple[int, int, str]:
     for r in df1["rows"]:
         assert abs((r["E_n_cm"] - r["E_s_cm"] - 67393.34) - r["Delta_cm"]) < 1e-6
         assert abs((67393.34 + r["E_s_cm"] - 36390.53) - r["omega_2_cm"]) < 1e-6
-    # Verify Shigekawa 2026 R_exp and single-pole R_n inversion via Arb
-    ha = flint.arb("219474.63136320")
-    wN = flint.arb("67393.34")
+    # Verify Shigekawa 2026 R_exp via Arb
     R_exp = flint.arb("1.50") / flint.arb("5.1e-4")
-    dw_au = (flint.arb("67378.61") - wN) / ha
-    wf_rat = (wN - flint.arb("4490")) / wN
-    rn32 = R_exp * 12 * 4 * (dw_au ** 2) / (wf_rat ** 3)
     assert abs(float(R_exp) - float(tc["shigekawa2026_arb"]["R_exp"])) < 1e-5
-    assert abs(float(rn32) - float(tc["single_pole_Rn_required_for_67378p61"]["Jn_3_2_Rn_au"])) < 1e-9
-    return len(meier["rows"]), len(df2["rows"]), tc["shigekawa2026_arb"]["R_exp"]
+    # Verify withdrawn single-final-state key is absent from theorem_4
+    assert "single_pole_Rn_required_for_67378p61" not in tc
+    assert tc["df2026_candidates_and_spectra"]["contains_4490cm_above_1pct"] is False
+    return len(meier["rows"]), len(df2["rows"]), len(df26["candidates_tab1"]), tc["shigekawa2026_arb"]["R_exp"]
 
 
 def _verify_manifest(root: pathlib.Path) -> int:
     man = json.loads((root / "manifest.json").read_text())
     files = man["files"]
-    assert len(files) >= 14
+    assert len(files) >= 17
     for rel, meta in files.items():
         p = root / rel
         assert p.is_file(), f"Missing manifest file: {rel}"
         b = p.read_bytes()
         assert len(b) == meta["bytes"], f"Size mismatch: {rel}"
         assert _sha256_bytes(b) == meta["sha256"], f"SHA mismatch: {rel}"
+    # Ensure regeneration scripts are present and portable (no absolute cluster paths)
+    for script in ("certify_theorems.py", "run_hpc_audit.py"):
+        sp = root / script
+        assert sp.is_file() and script in files, f"Missing regeneration script: {script}"
+        txt = sp.read_text(encoding="utf-8")
+        assert "/pscratch" not in txt and "/global/" not in txt, f"Hardcoded path in {script}"
     return len(files)
 
 
 def _run_tamper_suite(root: pathlib.Path) -> str:
-    """14 independent adversarial tamper cases; each MUST fail its target check."""
+    """15 independent adversarial tamper cases; each MUST fail its target check."""
     tests: list[tuple[str, callable]] = []
 
     def copy_tree(dst: pathlib.Path) -> None:
@@ -260,6 +269,7 @@ def _run_tamper_suite(root: pathlib.Path) -> str:
             "data/archive_manifest.json", "data/theorems_cert.json", "data/hpc_audit.json.gz",
             "data/pf2010_levels.json", "data/meier2019_levels.json",
             "data/df2025_tab1_excitation.json", "data/df2025_tab2_decay.json",
+            "data/df2026_candidates.json", "certify_theorems.py", "run_hpc_audit.py",
             "solve_fixed.py", "summary.json", "manifest.json",
         ):
             src = root / rel
@@ -362,6 +372,12 @@ def _run_tamper_suite(root: pathlib.Path) -> str:
         (d / "data/meier2019_levels.json").write_text(json.dumps(m))
     tests.append(("meier2019_missing_level", lambda: expect_fail(t_tamper_meier_drop_row, _verify_thm4)))
 
+    def t_tamper_df26_crossmatch(d):
+        x = json.loads((d / "data/df2026_candidates.json").read_text())
+        x["candidates_tab1"][0]["R_DF2025"] += 1
+        (d / "data/df2026_candidates.json").write_text(json.dumps(x))
+    tests.append(("df2026_R_crossmatch_broken", lambda: expect_fail(t_tamper_df26_crossmatch, _verify_thm4)))
+
     rejected = 0
     for name, fn in tests:
         ok = fn()
@@ -386,8 +402,8 @@ def main() -> int:
     goe_rat = _verify_thm3(ROOT, aa["hpc"])
     print(f"CHECK 5 thm3_external_point_vs_level_repulsion: PASS (single-level ~2*delta invariant; GOE/Poisson d=0.01={goe_rat})")
 
-    n_meier, n_df2, r_exp = _verify_thm4(ROOT)
-    print(f"CHECK 6 thm4_primary_sources_and_Rn_inversion: PASS (PF2010 106 exc, Meier2019 {n_meier}, DF2025 TabII {n_df2}, R_exp={r_exp})")
+    n_meier, n_df2, n_df26, r_exp = _verify_thm4(ROOT)
+    print(f"CHECK 6 thm4_primary_sources_and_df2026_audit: PASS (PF2010 106 exc, Meier2019 {n_meier}, DF2025 TabII {n_df2}, DF2026 {n_df26} cand, R_exp={r_exp})")
 
     n_man = _verify_manifest(ROOT)
     print(f"CHECK 7 repo_manifest_sha256: PASS ({n_man}/{n_man} files)")
