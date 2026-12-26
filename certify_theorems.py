@@ -292,10 +292,22 @@ def certify_theorem_2() -> dict:
     ibp_err = abs(lhs - rhs)
     assert ibp_err < mp.mpf("1e-30"), f"IBP mismatch: {ibp_err}"
 
+    # Fixed-L (non-Poissonized) characteristic function of Re(S) as gamma -> 0:
+    #   phi_L(s) = (1 - psi_L(s) / L)^L   (NOT exp(-psi_L(s)), which is Poissonized N ~ Poisson(L)!).
+    # Expanding ln phi_L(s) = L ln(1 - psi_L(s)/L) = -psi_L(s) - psi_L(s)^2/(2L) + ...
+    # gives -ln phi_L(s) = (sigma_C/rho)|s| - [2 E[m^2] - (sigma_C/rho)^2 / 2] s^2 / L + O(L^-2).
+    c_trunc_poisson_coeff = 2 * E_m2  # 11/18 = 0.611111... (Poissonized N ~ Poisson(L) only)
+    c_trunc_fixed_L_coeff = 2 * E_m2 - med_coh_over_rho2 / 2  # ~ 0.031250665... (fixed L!)
+
+    # Verify exact fixed-L Gil-Pelaez median of |Re S|^2 / rho^2 at L=128, 512, 2048 using (1 - psi_L/L)^L
+    # AND record the superseded Poissonized exp(-psi_L) value only as a contrast diagnostic.
     finite_L_med_coh = {}
-    with mp.workdps(14):
+    finite_L_med_coh_poisson_contrast = {}
+    with mp.workdps(18):
         for L_val in (128, 512, 2048):
-            s_grid = [mp.mpf(k) * mp.mpf("0.5") for k in range(1, 19)]
+            h_s = mp.mpf("0.25")
+            n_s = 48  # [0, 12.0], tail exp(-12*1.077) ~ 2.4e-6
+            s_grid = [mp.mpf(k) * h_s for k in range(1, n_s + 1)]
 
             def _eval_psi(s, Lv=L_val):
                 def inner(y):
@@ -309,30 +321,34 @@ def certify_theorem_2() -> dict:
                 return mp.quad(inner, [0, 2, 8, 25])
 
             p_vals = [mp.mpf(0)] + [_eval_psi(sv) for sv in s_grid]
+            phi_fixed = [mp.mpf(1)] + [(1 - pv / L_val) ** L_val for pv in p_vals[1:]]
+            phi_pois = [mp.mpf(1)] + [mp.exp(-pv) for pv in p_vals[1:]]
 
-            def F_abs_X(x_val):
-                h = mp.mpf("0.5")
-                acc = x_val
-                for idx in range(1, 19):
-                    sv = s_grid[idx - 1]
-                    w = 4 if (idx % 2 == 1) else (1 if idx == 18 else 2)
-                    acc += w * (mp.sin(sv * x_val) / sv) * mp.exp(-p_vals[idx])
-                return (2 / mp.pi) * (h / 3) * acc
+            def _solve_med(phi_arr):
+                def F_abs_X(x_val):
+                    acc = x_val
+                    for idx in range(1, n_s + 1):
+                        sv = s_grid[idx - 1]
+                        w = 4 if (idx % 2 == 1) else (1 if idx == n_s else 2)
+                        acc += w * (mp.sin(sv * x_val) / sv) * phi_arr[idx]
+                    return (2 / mp.pi) * (h_s / 3) * acc
 
-            lo_x, hi_x = mp.mpf("0.9"), mp.mpf("1.2")
-            for _ in range(30):
-                mid_x = 0.5 * (lo_x + hi_x)
-                if F_abs_X(mid_x) < mp.mpf("0.5"):
-                    lo_x = mid_x
-                else:
-                    hi_x = mid_x
-            med_x = 0.5 * (lo_x + hi_x)
-            finite_L_med_coh[f"L{L_val}"] = mp.nstr(med_x * med_x, 8)
-    finite_L_note = "Gil-Pelaez composite Simpson inversion on [0, 9.0] (h=0.5; tail exp(-9*1.077)~6e-5)"
+                lo_x, hi_x = mp.mpf("0.9"), mp.mpf("1.2")
+                for _ in range(36):
+                    mid_x = 0.5 * (lo_x + hi_x)
+                    if F_abs_X(mid_x) < mp.mpf("0.5"):
+                        lo_x = mid_x
+                    else:
+                        hi_x = mid_x
+                mx = 0.5 * (lo_x + hi_x)
+                return mp.nstr(mx * mx, 8)
+
+            finite_L_med_coh[f"L{L_val}"] = _solve_med(phi_fixed)
+            finite_L_med_coh_poisson_contrast[f"L{L_val}"] = _solve_med(phi_pois)
+    finite_L_note = "Fixed-L Gil-Pelaez inversion of (1 - psi_L(s)/L)^L on [0, 12.0] (h=0.25, composite Simpson; tail ~2.4e-6)"
 
     psi_check_inf = mp.quad(lambda y: (2 / mp.pi) * mp.besselk(0, y) * y, [0, 2, 8, 25, 60])
     assert abs(psi_check_inf - mp.mpf(2) / mp.pi) < mp.mpf("1e-20")
-    c_trunc_coeff = 2 * E_m2
 
     def f_ratio_c2(y):
         y = mp.mpf(y)
@@ -370,6 +386,20 @@ def certify_theorem_2() -> dict:
     overlap_quants = {
         f"p{p}": mp.nstr(mp.mpf(p) / (100 - p) - 1, 15) for p in (5, 25, 50, 75, 95, 99)
     }
+    # Correlated complex-Gaussian overlapping ratio at finite error/gamma = 0.2 (gamma*rho >> 1):
+    # Hermitian correlation r(a) = E[1 / (1 + a^2 Z^2)] with a = error/gamma = 0.2;
+    # CDF of Y = |Z1|^2 / |Z2|^2 is 0.5 * (1 + (y - 1) / sqrt((y + 1)^2 - 4 r^2 y)).
+    a_ovl = mp.mpf("0.2")
+    r_ovl_0p2 = mp.sqrt(mp.pi / 2) * (1 / a_ovl) * mp.exp(1 / (2 * a_ovl**2)) * mp.erfc(1 / (mp.sqrt(2) * a_ovl))
+    lo_y, hi_y = mp.mpf("1.0"), mp.mpf("50.0")
+    for _ in range(80):
+        my = 0.5 * (lo_y + hi_y)
+        Fy = mp.mpf("0.5") * (1 + (my - 1) / mp.sqrt((my + 1) ** 2 - 4 * r_ovl_0p2**2 * my))
+        if Fy < mp.mpf("0.99"):
+            lo_y = my
+        else:
+            hi_y = my
+    ovl_p99_err_over_g_0p2 = 0.5 * (lo_y + hi_y) - 1
 
     N_arch = 2048
     rel_se_coh_arch = {}
@@ -399,15 +429,23 @@ def certify_theorem_2() -> dict:
         "coh_lim_quantiles_over_rho2": coh_quants_over_rho2,
         "inc_lim_quantiles_over_rho2": inc_quants_over_rho2,
         "ibp_finite_window_identity_err": mp.nstr(ibp_err, 6),
-        "truncation_variance_coeff_2Em2": _arb_str(c_trunc_coeff, 16),
+        "fixed_L_cf_formula": "(1 - psi_L(t)/L)^L",
+        "fixed_L_t2_coeff_in_neg_log_cf": _arb_str(c_trunc_fixed_L_coeff, 16),
+        "poissonized_truncation_variance_coeff_2Em2": _arb_str(c_trunc_poisson_coeff, 16),
         "finite_L_med_coh_gil_pelaez_over_rho2": finite_L_med_coh,
+        "finite_L_med_coh_poisson_contrast_over_rho2": finite_L_med_coh_poisson_contrast,
         "finite_L_note": finite_L_note,
         "mean_asymp_coeff_rho_over_gamma": _arb_str(mean_pref_asymp, 16),
         "mean_over_med_coeff_inv_rho_gamma": _arb_str(mean_over_med_pref, 16),
         "exact_finite_L_means": ex_means,
         "scrambling_ratio_norm_err": mp.nstr(abs(norm_ratio - 1), 6),
         "scrambling_pert_over_coh_minus1_quantiles": scram_quants,
+        "overlapping_F22_conditions": "gamma*rho >> 1 AND error/gamma >> 1",
         "overlapping_F22_pert_over_coh_minus1_quantiles": overlap_quants,
+        "overlapping_finite_err_over_gamma_0p2_check": {
+            "correlation_r": mp.nstr(r_ovl_0p2, 10),
+            "p99_pert_over_coh_minus1_exact": mp.nstr(ovl_p99_err_over_g_0p2, 10),
+        },
         "arch_N2048_rel_SE_coh_quantiles": rel_se_coh_arch,
     }
 
@@ -427,25 +465,53 @@ def certify_theorem_3() -> dict:
     c1_num = two_lvl_surmise(d_small, 1) / d_small ** 3
     c2_num = two_lvl_surmise(d_small, 2) / d_small ** 4
     c0_ex = mp.mpf(2)
-    c1_ex = 2 * mp.pi / 3
-    c2_ex = 128 / (3 * mp.pi ** 2)
+    c1_ws = 2 * mp.pi / 3
+    c2_ws = 128 / (3 * mp.pi ** 2)
+    # Exact infinite-N bulk sine-kernel small-delta leading coefficients (Mehta R_2(s)):
+    #   GOE: R_2(s) = (pi^2/6)*s + O(s^2) => (1/2) int_{-d}^d int_{-d}^d (pi^2/6)|x-y| dx dy = (2*pi^2/9)*d^3
+    #   GUE: R_2(s) = (pi^2/3)*s^2 + O(s^4) => (1/2) int_{-d}^d int_{-d}^d (pi^2/3)(x-y)^2 dx dy = (4*pi^2/9)*d^4
+    # Cross-check exact Mehta GOE & GUE R_2(s) numerically at s=1e-4!
+    def R2_gue(s):
+        return 1 - (mp.sin(mp.pi * s) / (mp.pi * s)) ** 2
+    def R2_goe(s):
+        S = mp.sin(mp.pi * s) / (mp.pi * s)
+        dS = (mp.pi * s * mp.cos(mp.pi * s) - mp.sin(mp.pi * s)) / (mp.pi * s * s)
+        return 1 - S * S - dS * (mp.mpf("0.5") - mp.si(mp.pi * s) / mp.pi)
+    s_chk = mp.mpf("1e-4")
+    assert abs(R2_goe(s_chk) / s_chk - mp.pi**2 / 6) / (mp.pi**2 / 6) < mp.mpf("1e-3")
+    assert abs(R2_gue(s_chk) / (s_chk**2) - mp.pi**2 / 3) / (mp.pi**2 / 3) < mp.mpf("1e-6")
+    c1_ex_sk = 2 * mp.pi**2 / 9
+    c2_ex_sk = 4 * mp.pi**2 / 9
     d_ref = mp.mpf("0.01")
+    pois_d_ref = two_lvl_surmise(d_ref, 0)
+    goe_sk_d_ref = mp.quad(lambda x: mp.quad(lambda y: R2_goe(abs(x - y)) if abs(x - y) > 0 else 0, [-d_ref, d_ref]), [-d_ref, d_ref]) / 2
+    gue_sk_d_ref = mp.quad(lambda x: mp.quad(lambda y: R2_gue(abs(x - y)) if abs(x - y) > 0 else 0, [-d_ref, d_ref]), [-d_ref, d_ref]) / 2
     return {
         "external_point_single_level_law": "P(|d_1| < delta) ~ 2*rho*delta for all beta_D in {0, 1, 2}",
         "two_level_leading_coeff_poisson": mp.nstr(c0_ex, 15),
-        "two_level_leading_coeff_goe_surmise": mp.nstr(c1_ex, 15),
-        "two_level_leading_coeff_gue_surmise": mp.nstr(c2_ex, 15),
+        "two_level_leading_coeff_goe_surmise": mp.nstr(c1_ws, 15),
+        "two_level_leading_coeff_gue_surmise": mp.nstr(c2_ws, 15),
+        "two_level_leading_coeff_goe_sine_kernel_exact": mp.nstr(c1_ex_sk, 15),
+        "two_level_leading_coeff_gue_sine_kernel_exact": mp.nstr(c2_ex_sk, 15),
         "two_level_check_rel_err_d1e3": {
             "poisson": mp.nstr(abs(c0_num - c0_ex) / c0_ex, 6),
-            "goe": mp.nstr(abs(c1_num - c1_ex) / c1_ex, 6),
-            "gue": mp.nstr(abs(c2_num - c2_ex) / c2_ex, 6),
+            "goe_surmise": mp.nstr(abs(c1_num - c1_ws) / c1_ws, 6),
+            "gue_surmise": mp.nstr(abs(c2_num - c2_ws) / c2_ws, 6),
         },
-        "two_level_prob_at_d0p01": {
-            "poisson": mp.nstr(two_lvl_surmise(d_ref, 0), 10),
-            "goe": mp.nstr(two_lvl_surmise(d_ref, 1), 10),
-            "gue": mp.nstr(two_lvl_surmise(d_ref, 2), 10),
-            "goe_over_poisson": mp.nstr(two_lvl_surmise(d_ref, 1) / two_lvl_surmise(d_ref, 0), 10),
-            "gue_over_poisson": mp.nstr(two_lvl_surmise(d_ref, 2) / two_lvl_surmise(d_ref, 0), 10),
+        "two_level_prob_at_d0p01_wigner_surmise": {
+            "poisson": mp.nstr(pois_d_ref, 10),
+            "goe_surmise": mp.nstr(two_lvl_surmise(d_ref, 1), 10),
+            "gue_surmise": mp.nstr(two_lvl_surmise(d_ref, 2), 10),
+            "goe_surmise_over_poisson": mp.nstr(two_lvl_surmise(d_ref, 1) / pois_d_ref, 10),
+            "gue_surmise_over_poisson": mp.nstr(two_lvl_surmise(d_ref, 2) / pois_d_ref, 10),
+        },
+        "two_level_prob_at_d0p01_exact_sine_kernel": {
+            "poisson_exact": mp.nstr(pois_d_ref, 10),
+            "goe_exact_expected_pairs": mp.nstr(goe_sk_d_ref, 10),
+            "gue_exact_expected_pairs": mp.nstr(gue_sk_d_ref, 10),
+            "goe_over_poisson_leading_pi2_d_over_9": mp.nstr((mp.pi**2 / 9) * d_ref, 10),
+            "goe_over_poisson_at_d0p01": mp.nstr(goe_sk_d_ref / pois_d_ref, 10),
+            "gue_over_poisson_at_d0p01": mp.nstr(gue_sk_d_ref / pois_d_ref, 10),
         },
     }
 
@@ -666,7 +732,8 @@ def main() -> int:
           res["theorem_2"]["scrambling_pert_over_coh_minus1_quantiles"]["p99"],
           "N2048 relSE p99:", res["theorem_2"]["arch_N2048_rel_SE_coh_quantiles"]["p99"])
     print("Thm 3 two-lvl coeffs err:", res["theorem_3"]["two_level_check_rel_err_d1e3"],
-          "goe/pois@0.01:", res["theorem_3"]["two_level_prob_at_d0p01"]["goe_over_poisson"])
+          "goe_ws/pois@0.01:", res["theorem_3"]["two_level_prob_at_d0p01_wigner_surmise"]["goe_surmise_over_poisson"],
+          "goe_exact/pois@0.01:", res["theorem_3"]["two_level_prob_at_d0p01_exact_sine_kernel"]["goe_over_poisson_at_d0p01"])
     print("Thm 4 R_exp:", res["theorem_4"]["shigekawa2026_arb"]["R_exp"],
           "+/-", res["theorem_4"]["shigekawa2026_arb"]["sigma_R_exp"],
           "DF2026 cross-match:", res["theorem_4"]["df2026_candidates_and_spectra"]["df2025_R_cross_match"])

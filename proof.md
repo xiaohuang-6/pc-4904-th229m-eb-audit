@@ -10,11 +10,11 @@ The archive contains four shards (`task = 0, 1, 2, 3`), each holding `1,024` par
 
 ### 1.1 Exact Reproducibility
 
-Replaying all `4,096` rows using `np.random.default_rng([4904, task, j])` in `solve_fixed.py --mode archive_replay_shard` on a 128-core CPU node recovers **`4,096 / 4,096` rows bit-for-bit identically** (`max_abs_err = 0.0`, `max_rel_err = 0.0`, wall time `3.17 s`). Lossless `gzip -9 -n` compression SHA-256 digests are recorded in `data/archive_manifest.json`.
+Replaying all `4,096` rows using `np.random.default_rng([4904, task, j])` in `solve_fixed.py --mode archive_replay_shard` on a 128-core CPU node recovers **`4,096 / 4,096` rows bit-for-bit identically** (`max_abs_err = 0.0`, `max_rel_err = 0.0`, wall time `3.11 s`). Lossless `gzip -9 -n` compression SHA-256 digests are recorded in `data/archive_manifest.json`.
 
 ### 1.2 Six Concrete Physical, Statistical, and Numerical Defects
 
-1. **Inter-channel coherence violation (Fatal Angular-Momentum Error).** `archive/solve.py` lines 31–34 place all three M1-allowed intermediate angular momenta $J_n \in \{1/2, 3/2, 5/2\}$ inside one coherent sum `abs(np.sum(f, axis=1))**2`. By **Theorem 1** (proved below from `arXiv:0911.3690` Eqs. `(D)`–`(G2)`), distinct $J_n \ne J_n'$ are strictly orthogonal in $G_1^{(1)}$. Coherent mixing introduces spurious destructive interference that suppresses the median by a factor of $1.266047$ (`1.266507` in 65,536-draw MC), suppresses the 5th percentile by $\approx 11.1\times$ (`0.069009` vs `0.006194` in unit-scale theory; `73.18` vs `6.72` at $\rho = 30, \gamma = 10^{-9}$), and inflates false perturbation sensitivity (`fc_p99`) by up to $12.5\times$ at $\rho = 1000, \gamma = 10^{-7}, \sigma_{\mathrm{err}} = 0.01\ \mathrm{eV}$ (`56,730` wrong vs `4,541` fixed).
+1. **Inter-channel coherence violation (Fatal Angular-Momentum Error).** `archive/solve.py` lines 31–34 place all three M1-allowed intermediate angular momenta $J_n \in \{1/2, 3/2, 5/2\}$ inside one coherent sum `abs(np.sum(f, axis=1))**2`. By **Theorem 1** (proved below from `arXiv:0911.3690` Eqs. `(D)`–`(G2)`), distinct $J_n \ne J_n'$ are strictly orthogonal in $G_1^{(1)}$. Coherent mixing introduces spurious destructive interference that suppresses the median by a factor of $1.266047$ (`1.266507` in 65,536-draw MC), suppresses the 5th percentile by $\approx 11.1\times$ (`0.069009` vs `0.006194` in unit-scale theory; `73.18` vs `6.72` at $\rho = 30, \gamma = 10^{-9}, L=512$, `10.89x`), and inflates false perturbation sensitivity (`fc_p99`) by `9.91x` at $\rho = 1000, \gamma = 10^{-7}, \sigma_{\mathrm{err}} = 0.01\ \mathrm{eV}$ (`44,997` wrong vs `4,541` fixed; max grid ratio `15.42x` at $\rho = 10, \gamma = 10^{-5}, \sigma_{\mathrm{err}} = 0.37\ \mathrm{eV}$, `69,229` vs `4,490`).
 2. **Omitted final-state sum, spin factor, phase space, and atomic-unit conversion.** `archive/solve.py` omits the sum over final odd-parity states $f$ ($E_f < \omega_N$), the photon phase-space weight $(\omega_f/\omega_N)^3$, the initial-state degeneracy factor $1/[3(2J_i+1)] = 1/12$ for $J_i = 3/2$, and atomic-unit scaling (`1 Ha = 219474.63136320 cm^-1`).
 3. **Hardcoded `2899` without experimental uncertainty.** `archive/solve.py` line 39 divides by bare `2899` rather than propagating the measured ratio $R_{\exp} = \lambda_{m,1+}/\lambda_\gamma = 1.50(26)\ \mathrm{s}^{-1} / 5.1(15)\times 10^{-4}\ \mathrm{s}^{-1} = 2941.18 \pm 1004.10$ (`2.9(10)e3`, `arXiv:2610.31009v1`, using $T_{1/2}(\mathrm{Th}^{3+}) = 1400^{+600}_{-300}\ \mathrm{s}$ from Yamaguchi et al., *Nature* 629, 62 (2024)). While `2899` lies within $-0.042\sigma$ (`-1.43%`) of `2941.18` (`42.8th` percentile under asymmetric split-normal $T_{1/2}$ propagation), omitting the $34.1\%$ relative error misstates the required normalization uncertainty.
 4. **Channel-density dilution and fixed-window truncation.** Mixing all three $J_n$ into one pool of $L=128$ levels on $[-64/\rho, +64/\rho]$ yields per-$J_n$ density $\rho/3$, omits Wigner–Dyson level repulsion, produces an $O(1/L)$ characteristic-function truncation shift (**Theorem 2**), and causes boundary leakage $\sigma_{\mathrm{err}} / (W/2) = 0.01 / 0.064 = 0.15625$ (`15.6%`) at $\sigma_{\mathrm{err}} = 0.01\ \mathrm{eV}, \rho = 10^3\ \mathrm{eV}^{-1}$.
@@ -74,15 +74,19 @@ where:
      $$\frac{\sigma_C}{\rho} = \pi\,\mathbb{E}[|m|] = \frac{2}{3}\left(\frac{1}{\sqrt{2}} + \frac{1}{2} + \frac{1}{\sqrt{6}}\right) = 1.0769033811002736938\ldots,$$
      so $\mathrm{coh} = |S|^2 \xrightarrow{d} \sigma_C^2 C^2$ with quantiles $Q_p(\mathrm{coh}) = \sigma_C^2 \tan^2(\pi p/2)$ (strictly independent of $\gamma$!). In particular, $\mathrm{med}(\mathrm{coh})/\rho^2 = (\sigma_C/\rho)^2 = 1.1597208922252013209\ldots$, while $\mathbb{E}[\mathrm{coh}]/\mathrm{med}(\mathrm{coh}) \sim 1.655452 / (\rho\gamma) \to \infty$.
    - $\mathrm{inc} \xrightarrow{d} \mathrm{L\acute{e}vy}(0, c_L)$ with exact scale $c_L/\rho^2 = \frac{2}{\pi}(\sigma_C/\rho)^2 = 0.73830125041833600070\ldots$ and quantiles $Q_p(\mathrm{inc}) = \frac{c_L}{2[\mathrm{erfc}^{-1}(p)]^2}$, giving $\mathrm{med}(\mathrm{inc})/\rho^2 = 1.6228668730362\ldots$.
-3. **Exact finite-window characteristic exponent ($\gamma \to 0$, fixed $L$):**
-   With $a = 2|tm|\rho/L$, integration by parts yields the exact identity
+3. **Exact fixed-$L$ characteristic function ($\gamma \to 0$, fixed $L$):**
+   With $a = 2|tm|\rho/L$, integration by parts yields the exact single-term characteristic exponent
    $$\psi_L(t) = 2\rho\,\mathbb{E}\!\left[|tm|\left(\frac{\pi}{2} - \mathrm{Si}(a) + \frac{1 - \cos a}{a}\right)\right] = \sigma_C |t| - \frac{2\rho^2\,\mathbb{E}[m^2]}{L} t^2 + O(L^{-3}),$$
-   with $2\,\mathbb{E}[m^2] = 11/18 = 0.611111\ldots$ (suppressing the tail and shifting the median downward at finite $L$).
+   with $2\,\mathbb{E}[m^2] = 11/18 = 0.611111\ldots$. For a **fixed** number $L$ of i.i.d. levels (non-Poissonized), the characteristic function of $\mathrm{Re}(S)$ is
+   $$\phi_L(t) = \left(1 - \frac{\psi_L(t)}{L}\right)^L \qquad \text{(NOT } e^{-\psi_L(t)}\text{, which corresponds to } N \sim \mathrm{Poisson}(L)\text{)}.$$
+   Expanding $-\ln\phi_L(t) = -L\ln(1 - \psi_L(t)/L) = \psi_L(t) + \frac{\psi_L(t)^2}{2L} + O(L^{-2})$ cancels most of the $O(L^{-1})$ term:
+   $$-\ln\phi_L(t) = \sigma_C |t| - \frac{2\,\mathbb{E}[m^2] - \frac{1}{2}(\sigma_C/\rho)^2}{L}\,\rho^2 t^2 + O(L^{-2}) = \sigma_C |t| - \frac{0.031250665}{L}\,\rho^2 t^2 + O(L^{-2}),$$
+   whereas the Poissonized formula $e^{-\psi_L(t)}$ retains the much larger coefficient $2\,\mathbb{E}[m^2] = 11/18 = 0.611111\ldots$ and shifts the $L=128$ median downward erroneously (`1.150168` vs. fixed-$L$ `1.159204`).
 4. **Exact scrambling and overlapping perturbation ratio laws (`pert/coh - 1`):**
    - When $\gamma\rho \ll 1$ and $\sigma_{\mathrm{err}}\rho \gg 1$, `pert` and `coh` decouple as i.i.d. $\sigma_C^2 C^2$, so $Y = \mathrm{pert}/\mathrm{coh}$ has exact density
      $$f_Y(y) = \frac{1}{\pi^2}\frac{\ln y}{\sqrt{y}(y - 1)} \quad (y > 0,\ f_Y(1) = 1/\pi^2),$$
      and exact CDF (under $y = e^{-t}$) $F_Y(y) = \int_{-\ln y}^{\infty} \frac{t}{2\pi^2\sinh(t/2)}\,dt$ for $0 < y \le 1$, $F_Y(y) = 1 - F_Y(1/y)$ for $y > 1$. Note $F_Y(1) = \frac{2}{\pi^2}\int_0^\infty \frac{x}{\sinh x}\,dx = \frac{1}{2}$ exactly!
-   - When $\gamma\rho \gg 1$, `pert` and `coh` decouple as i.i.d. $\mathrm{Exp}(1/\mu)$, so $Y \sim F(2,2)$ with CDF $y/(1+y)$ and $Q_p(Y-1) = \frac{p}{1-p} - 1$.
+   - When $\gamma\rho \gg 1$ **and** $\sigma_{\mathrm{err}}/\gamma \gg 1$, `pert` and `coh` decouple as i.i.d. $\mathrm{Exp}(1/\mu)$, so $Y \sim F(2,2)$ with CDF $y/(1+y)$ and $Q_p(Y-1) = \frac{p}{1-p} - 1$. At finite $a = \sigma_{\mathrm{err}}/\gamma$ (still with $\gamma\rho \gg 1$), the complex Gaussian amplitudes retain Hermitian correlation $r(a) = \mathbb{E}[(1 + a^2 Z^2)^{-1}] = \sqrt{\pi/2}\,a^{-1}e^{1/(2a^2)}\operatorname{erfc}(1/(\sqrt{2}\,a))$ ($Z \sim \mathcal{N}(0,1)$), giving exact CDF $F_Y(y) = \frac{1}{2}\!\left(1 + \frac{y-1}{\sqrt{(y+1)^2 - 4r^2 y}}\right)$. At $a = 0$ (`error = 0`), $r = 1$ and `pert == coh`; at $a = 0.2$, $r = 0.964041$ and exact `p99(Y - 1) = 7.736966` (Gaussian $\gamma\rho \to \infty$ limit; not `98`; see finite-$\gamma\rho$ MC check below).
 5. **Exact asymptotic relative SE of sample quantiles of `coh` at sample size $N$:**
    $$\frac{\mathrm{SE}(Q_p)}{Q_p} = \frac{2\pi}{\sin(\pi p)}\sqrt{\frac{p(1-p)}{N}}.$$
 
@@ -97,10 +101,11 @@ where:
 - `python-flint` 80-dps Arb radii $< 3\times 10^{-80}$ on $\mathbb{E}[|m|]$, $\sigma_C/\rho$, $c_L/\rho^2$, and $\mathrm{med}(\mathrm{coh})/\rho^2$.
 - Exact IBP identity error (via `mp.quadosc`): `0.0`; `f_Y(y)` normalization error: `2.41836e-28`.
 - Archive isolated-regime mean ($\gamma\rho < 10^{-4}$): `coh_med/rho^2 = 1.160766` (exact `1.159721`), `inc_med/rho^2 = 1.616986` (exact `1.622867`).
-- Scrambling `pert/coh - 1` (`p5, p25, p50, p75, p95, p99`): exact `[-0.999288, -0.933693, 0.0, 14.0813, 1404.40, 71270.53]` vs. 65,536-draw MC `[-0.999168, -0.927197, 0.003695, 12.9711, 1227.47, 56729.53]`.
-- Overlapping deep `F(2,2)` `pert/coh - 1`: exact `[-0.947368, -0.666667, 0.0, 2.0, 18.0, 98.0]` vs. 32,768-draw MC `[-0.950656, -0.679071, -0.003953, 2.0651, 19.3001, 108.468]`.
+- Scrambling `pert/coh - 1` (`p5, p25, p50, p75, p95, p99`): exact `[-0.999288, -0.933693, 0.0, 14.0813, 1404.40, 71270.53]` vs. 65,536-draw MC `[-0.999182, -0.928339, -0.001597, 13.3674, 1256.06, 69843.58]`.
+- Overlapping deep `F(2,2)` `pert/coh - 1` ($\rho = 1000, \gamma = 0.01, \sigma_{\mathrm{err}} = 0.05$, so $\gamma\rho = 10$ and $\sigma_{\mathrm{err}}/\gamma = 5$): exact `[-0.947368, -0.666667, 0.0, 2.0, 18.0, 98.0]` vs. 32,768-draw MC `[-0.951277, -0.680640, -0.002735, 2.0918, 18.2093, 104.573]`.
+- Finite `error/gamma = 0.2` check: exact correlated complex-Gaussian ($\gamma\rho \to \infty$) `p99 = 7.736966` vs. MC `6.2823` ($\gamma\rho = 10, L = 512, N = 32{,}768$), `7.5557` ($\gamma\rho = 50, L = 2048, N = 16{,}384$), and `7.7847` ($\gamma\rho = 100, L = 2048, N = 16{,}384$) — monotonically converging to `7.737`, far below the `error/gamma >> 1` $F(2,2)$ value `98.0` (`error = 0` gives max `|pert/coh - 1| = 0.0`).
 - `N = 2048` relative SE of `Q_99(coh)`: exact `0.43979882` vs. 200-replicate MC `0.45124086`.
-- Gil-Pelaez finite-$L$ median of $|\mathrm{Re}\,S|^2/\rho^2$: `L=128 -> 1.14998`, `L=512 -> 1.15720`, `L=2048 -> 1.15900` (monotonically approaching `1.15972` from below).
+- Fixed-$L$ Gil–Pelaez median of $|\mathrm{Re}\,S|^2/\rho^2$ using $(1 - \psi_L/L)^L$: `L=128 -> 1.159204`, `L=512 -> 1.159596`, `L=2048 -> 1.159689` (vs. superseded Poissonized `exp(-psi_L)` `L=128 -> 1.150168`, `L=512 -> 1.157332`, `L=2048 -> 1.159123`; independent 200k-draw `L=128` MC `1.153463 +/- 0.0081`; asymptotic limit `1.159721`).
 
 ---
 
@@ -110,20 +115,20 @@ where:
 1. **Unchanged single-pole resonance tail:** Because the one-point marginal density is constant ($\rho_1(E) = \rho$),
    $$\mathbb{P}(|d_1| < \delta) = 2\rho\delta + o(\delta) \qquad (\delta \to 0)$$
    for **all** $\beta_D \in \{0, 1, 2\}$. Consequently, the extreme single-pole tail of both `inc` and `coh` retains the universal $t^{-1/2}$ decay even under strong GOE/GUE level repulsion.
-2. **Sharp suppression of simultaneous two-level near-degeneracy:** Under the Wigner surmise $P_\beta(s)$, the probability that two adjacent levels fall simultaneously inside $(-\delta, \delta)$ scales as
-   $$\mathbb{P}_2(\delta) = \int_{-\delta}^{\delta} dx \int_0^{\delta - x} P_\beta(s)\,ds = c_\beta\,(\rho\delta)^{2 + \beta} + O((\rho\delta)^{4+\beta}),$$
-   with exact leading coefficients $c_0 = 2$, $c_1 = \frac{2\pi}{3} \approx 2.094395$, and $c_2 = \frac{128}{3\pi^2} \approx 4.323037$. At $\rho\delta = 0.01$, GOE suppresses pair coincidences by a factor of `0.010541` ($\approx 95\times$) and GUE by `0.000218` ($\approx 4600\times$) relative to Poisson.
+2. **Sharp suppression of simultaneous two-level near-degeneracy (Wigner surmise vs. exact infinite-$N$ sine kernel):**
+   - Under the **Wigner surmise** $P_\beta(s)$, $\mathbb{P}_2(\delta) = \int_{-\delta}^{\delta} dx \int_0^{\delta - x} P_\beta(s)\,ds = c_\beta^{\mathrm{WS}}(\rho\delta)^{2+\beta} + O((\rho\delta)^{4+\beta})$ with $c_0 = 2$, $c_1^{\mathrm{WS}} = \frac{2\pi}{3} \approx 2.094395$, and $c_2^{\mathrm{WS}} = \frac{128}{3\pi^2} \approx 4.323037$. At $\rho\delta = 0.01$, the **Wigner-surmise** GOE/Poisson ratio is `0.010541` ($\approx 95\times$) and GUE/Poisson is `0.000218` ($\approx 4600\times$).
+   - For the **exact infinite-$N$ bulk Mehta sine-kernel** two-point cluster function $R_2(s)$ ($R_2^{\mathrm{GOE}}(s) = \frac{\pi^2}{6}s + O(s^2)$ and $R_2^{\mathrm{GUE}}(s) = \frac{\pi^2}{3}s^2 + O(s^4)$ as $s \to 0$), the expected number of pairs inside $(-\delta, \delta)$ is $\mathbb{E}[\binom{N_\delta}{2}] = \frac{1}{2}\iint_{[-\delta,\delta]^2} R_2(|x-y|)\,dx\,dy = c_\beta^{\mathrm{exact}}(\rho\delta)^{2+\beta} + \cdots$ with $c_0 = 2$, $c_1^{\mathrm{exact}} = \frac{2\pi^2}{9} \approx 2.193245$, and $c_2^{\mathrm{exact}} = \frac{4\pi^2}{9} \approx 4.386491$. At $\rho\delta = 0.01$, the **exact** leading GOE/Poisson ratio is $(\pi^2/9)(\rho\delta) = 0.010966$ (and direct numerical quadrature of Mehta's $R_2(s)$ at $\delta = 0.01$ gives `0.011038`, GUE/Poisson `0.000221`).
 
 **Proof.**
 (1) By stationarity of the unfolded bulk process, $\mathbb{E}[\#\{n : |d_n| < \delta\}] = \int_{-\delta}^{\delta} \rho_1(x)\,dx = 2\rho\delta$. By Bonferroni, $\mathbb{E}[N_\delta] - \mathbb{E}[\binom{N_\delta}{2}] \le \mathbb{P}(N_\delta \ge 1) \le \mathbb{E}[N_\delta]$. Because $\mathbb{E}[\binom{N_\delta}{2}] = \frac{1}{2}\iint_{[-\delta,\delta]^2} R_2(x,y)\,dx\,dy = O((\rho\delta)^{2+\beta})$, the leading $2\rho\delta$ term is invariant across all $\beta_D \ge 0$.
 (2) Expand $P_0(s) = 1 + O(s)$, $P_1(s) = \frac{\pi}{2}s + O(s^3)$, and $P_2(s) = \frac{32}{\pi^2}s^2 + O(s^4)$, and integrate over $0 \le s \le \delta - x$ then $-\delta \le x \le \delta$. $\square$
 
 **128-core Unfolded RMT Verification (`data/hpc_audit.json.gz`, $N_{\mathrm{mat}} = 128$, $\gamma\rho = 10^{-4}$).**
-- `P(|d_1| < 0.05)`: Poisson `0.096085`, GOE `0.101868`, GUE `0.101318` (all $\approx 0.10$).
-- `P(|d_1| < 0.01)`: Poisson `0.020020`, GOE `0.019745`, GUE `0.018433` (all $\approx 0.02$).
-- `P(coh > 100)`: Poisson `0.128937`, GOE `0.134216`, GUE `0.131348` (tail preserved!).
-- `P(|d_1|, |d_2| < 0.05)`: Poisson `0.004272` $\to$ GOE `0.000275` ($15.6\times$ lower) $\to$ GUE `0.0` (`< 6.1e-5`).
-- Lower tail rises under repulsion (fewer large gaps around $\omega_N$): `coh[p5]` increases from `0.027` (Poisson) to `0.039` (GOE) and `0.041` (GUE), and `inc[p5]` from `0.654` to `0.994` and `1.028`.
+- `P(|d_1| < 0.05)`: Poisson `0.096481`, GOE `0.101654`, GUE `0.101868` (all $\approx 0.10$).
+- `P(|d_1| < 0.01)`: Poisson `0.019516`, GOE `0.020050`, GUE `0.019958` (all $\approx 0.02$).
+- `P(coh > 100)`: Poisson `0.124588`, GOE `0.133911`, GUE `0.135559` (tail preserved!).
+- `P(|d_1|, |d_2| < 0.05)`: Poisson `0.004349` $\to$ GOE `0.000305` ($14.25\times$ lower) $\to$ GUE `0.0` (`< 6.1e-5`).
+- Lower tail rises under repulsion (fewer large gaps around $\omega_N$): `coh[p5]` increases from `0.023136` (Poisson) to `0.034615` (GOE) and `0.039228` (GUE), and `inc[p5]` from `0.650848` to `0.973361` and `1.045229`.
 
 ---
 

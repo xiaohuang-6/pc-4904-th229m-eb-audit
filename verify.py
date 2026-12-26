@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent self-contained verifier and 14-case tamper suite for PC-4904."""
+"""Independent self-contained verifier and 20-case tamper suite for PC-4904."""
 from __future__ import annotations
 
 import copy
@@ -178,6 +178,24 @@ def _verify_thm2(root: pathlib.Path, iso_coh_mean: float, iso_inc_mean: float, h
     assert abs(rse_ex - float(tc["arch_N2048_rel_SE_coh_quantiles"]["p99"])) < 1e-7
     rse_mc = hpc["part_b_convergence"]["mc_jitter_N2048_L128_rho10_g1e7"]["p99_rel_std"]
     assert abs(rse_mc - rse_ex) < 0.03
+    # Check fixed-L (non-Poissonized) CF formula and t^2 coefficient in -ln phi_L(t)
+    assert tc["fixed_L_cf_formula"] == "(1 - psi_L(t)/L)^L"
+    e_m2 = flint.arb(11) / 36
+    c_fixed_L_ex = 2 * e_m2 - med_coh / 2
+    assert abs(float(tc["fixed_L_t2_coeff_in_neg_log_cf"]) - float(c_fixed_L_ex)) < 1e-12
+    # Fixed-L median at L=128 must reflect (1 - psi_L/L)^L (~1.159), NOT Poissonized exp(-psi_L) (~1.150)
+    assert float(tc["finite_L_med_coh_gil_pelaez_over_rho2"]["L128"]) > 1.155
+    # Check overlapping F(2,2) conditions require BOTH gamma*rho >> 1 AND error/gamma >> 1
+    cond_str = tc["overlapping_F22_conditions"]
+    assert "gamma*rho" in cond_str and "error/gamma" in cond_str
+    # Verify correlated complex-Gaussian overlapping ratio at error/gamma = 0.2
+    a_ovl = mp.mpf("0.2")
+    r_ex = mp.sqrt(mp.pi / 2) * (1 / a_ovl) * mp.exp(1 / (2 * a_ovl**2)) * mp.erfc(1 / (mp.sqrt(2) * a_ovl))
+    ovl02 = tc["overlapping_finite_err_over_gamma_0p2_check"]
+    assert abs(float(ovl02["correlation_r"]) - float(r_ex)) < 1e-7
+    y99 = float(ovl02["p99_pert_over_coh_minus1_exact"]) + 1.0
+    Fy99 = 0.5 * (1.0 + (y99 - 1.0) / math.sqrt((y99 + 1.0) ** 2 - 4.0 * float(r_ex) ** 2 * y99))
+    assert abs(Fy99 - 0.99) < 1e-7 and y99 - 1.0 < 10.0
     # Check overlapping F(2,2) exact quantile p99 = 98
     assert abs(float(tc["overlapping_F22_pert_over_coh_minus1_quantiles"]["p99"]) - 98.0) < 1e-12
     # Check Part C fixed/wrong median ratio vs Theorem 1 Talbot ratio
@@ -188,19 +206,49 @@ def _verify_thm2(root: pathlib.Path, iso_coh_mean: float, iso_inc_mean: float, h
     return tc["sigma_C_over_rho"]["mid"], tc["arch_N2048_rel_SE_coh_quantiles"]["p99"]
 
 
-def _verify_thm3(root: pathlib.Path, hpc: dict) -> str:
+def _verify_thm3(root: pathlib.Path, hpc: dict) -> tuple[str, str]:
     tc = json.loads((root / "data" / "theorems_cert.json").read_text())["theorem_3"]
-    c1_ex = float(2 * mp.pi / 3)
-    c2_ex = float(128 / (3 * mp.pi ** 2))
-    assert abs(float(tc["two_level_leading_coeff_goe_surmise"]) - c1_ex) < 1e-12
-    assert abs(float(tc["two_level_leading_coeff_gue_surmise"]) - c2_ex) < 1e-12
+    c1_ws = float(2 * mp.pi / 3)
+    c2_ws = float(128 / (3 * mp.pi ** 2))
+    c1_sk = float(2 * mp.pi ** 2 / 9)
+    c2_sk = float(4 * mp.pi ** 2 / 9)
+    assert abs(float(tc["two_level_leading_coeff_goe_surmise"]) - c1_ws) < 1e-12
+    assert abs(float(tc["two_level_leading_coeff_gue_surmise"]) - c2_ws) < 1e-12
+    assert abs(float(tc["two_level_leading_coeff_goe_sine_kernel_exact"]) - c1_sk) < 1e-12
+    assert abs(float(tc["two_level_leading_coeff_gue_sine_kernel_exact"]) - c2_sk) < 1e-12
+    ws_blk = tc["two_level_prob_at_d0p01_wigner_surmise"]
+    sk_blk = tc["two_level_prob_at_d0p01_exact_sine_kernel"]
+    assert abs(float(ws_blk["goe_surmise_over_poisson"]) - 0.01054091141) < 1e-6
+    assert abs(float(sk_blk["goe_over_poisson_leading_pi2_d_over_9"]) - float((mp.pi ** 2 / 9) * mp.mpf("0.01"))) < 1e-8
+    assert 0.0109 < float(sk_blk["goe_over_poisson_at_d0p01"]) < 0.0112
     ens = hpc["part_d_rmt_poisson_vs_goe"]["ensembles"]
     # External-point single-level probability ~ 2*delta = 0.10 for all three ensembles
     for k in ("poisson", "goe", "gue"):
         assert 0.09 < ens[k]["P_d1_lt_0p05"] < 0.11
     # Two-level coincidence strongly suppressed in GOE vs Poisson
     assert ens["goe"]["P_d1_d2_lt_0p05"] < 0.15 * ens["poisson"]["P_d1_d2_lt_0p05"]
-    return tc["two_level_prob_at_d0p01"]["goe_over_poisson"]
+    return ws_blk["goe_surmise_over_poisson"], sk_blk["goe_over_poisson_at_d0p01"]
+
+
+def _verify_summary_and_docstring(root: pathlib.Path, hpc: dict) -> None:
+    s = json.loads((root / "summary.json").read_text())
+    ens = hpc["part_d_rmt_poisson_vs_goe"]["ensembles"]
+    assert abs(float(s["thm3_goe_P_d1_lt_0p05_mc"]) - ens["goe"]["P_d1_lt_0p05"]) < 1e-5
+    assert abs(float(s["thm3_poisson_P_d1_lt_0p05_mc"]) - ens["poisson"]["P_d1_lt_0p05"]) < 1e-5
+    assert abs(float(s["thm3_goe_P_d1d2_lt_0p05_mc"]) - ens["goe"]["P_d1_d2_lt_0p05"]) < 1e-5
+    assert abs(float(s["thm3_poisson_P_d1d2_lt_0p05_mc"]) - ens["poisson"]["P_d1_d2_lt_0p05"]) < 1e-5
+    rows = hpc["part_c_fixed_comparison"]["grid_rows"]
+    r_sc = [r for r in rows if r["rho_total"] == 1000.0 and r["gamma"] == 1e-7 and r["error"] == 0.01][0]
+    assert abs(float(s["part_c_rho1000_g1e7_e0p01_fc_wrong_p99"]) - r_sc["fc_wrong"][5]) < 0.1
+    assert abs(float(s["part_c_rho1000_g1e7_e0p01_fc_fixed_p99"]) - r_sc["fc_fixed"][5]) < 0.1
+    reg_sc = hpc["part_b_convergence"]["regime_checks"]["scrambling_rho1000_g1e7_e0p01"]
+    assert abs(float(s["part_b_scrambling_fc_p99_mc"]) - reg_sc["fc_q"][5]) < 0.1
+    reg_od = hpc["part_b_convergence"]["regime_checks"]["overlapping_deep_rho1000_g1e2_e0p05"]
+    assert abs(float(s["part_b_ovl_deep_fc_p99_mc"]) - reg_od["fc_q"][5]) < 0.01
+    # Verify solve_fixed.py docstring does not overclaim unimplemented modes
+    sf_doc = (root / "solve_fixed.py").read_text(encoding="utf-8")[:2000]
+    assert "Repaired electronic-bridge (EB) resonance ensemble & real-spectrum solver" not in sf_doc
+    assert "NOT a first-principles Th+ electronic-structure" in sf_doc
 
 
 def _verify_thm4(root: pathlib.Path) -> tuple[int, int, int, str]:
@@ -258,7 +306,7 @@ def _verify_manifest(root: pathlib.Path) -> int:
 
 
 def _run_tamper_suite(root: pathlib.Path) -> str:
-    """15 independent adversarial tamper cases; each MUST fail its target check."""
+    """20 independent adversarial tamper cases; each MUST fail its target check."""
     tests: list[tuple[str, callable]] = []
 
     def copy_tree(dst: pathlib.Path) -> None:
@@ -378,6 +426,36 @@ def _run_tamper_suite(root: pathlib.Path) -> str:
         (d / "data/df2026_candidates.json").write_text(json.dumps(x))
     tests.append(("df2026_R_crossmatch_broken", lambda: expect_fail(t_tamper_df26_crossmatch, _verify_thm4)))
 
+    def t_tamper_thm2_poisson_cf(d):
+        tc = json.loads((d / "data/theorems_cert.json").read_text())
+        tc["theorem_2"]["fixed_L_cf_formula"] = "exp(-psi_L(t))"
+        (d / "data/theorems_cert.json").write_text(json.dumps(tc))
+    tests.append(("thm2_old_poisson_cf_rejected", lambda: expect_fail(t_tamper_thm2_poisson_cf, lambda x: _verify_thm2(x, 1.16, 1.62, json.loads(gzip.decompress((x / "data/hpc_audit.json.gz").read_bytes()))))))
+
+    def t_tamper_thm2_old_t2_coeff(d):
+        tc = json.loads((d / "data/theorems_cert.json").read_text())
+        tc["theorem_2"]["fixed_L_t2_coeff_in_neg_log_cf"] = "0.6111111111111111"
+        (d / "data/theorems_cert.json").write_text(json.dumps(tc))
+    tests.append(("thm2_old_0p6111_coeff_rejected", lambda: expect_fail(t_tamper_thm2_old_t2_coeff, lambda x: _verify_thm2(x, 1.16, 1.62, json.loads(gzip.decompress((x / "data/hpc_audit.json.gz").read_bytes()))))))
+
+    def t_tamper_thm2_old_L128_med(d):
+        tc = json.loads((d / "data/theorems_cert.json").read_text())
+        tc["theorem_2"]["finite_L_med_coh_gil_pelaez_over_rho2"]["L128"] = "1.14998"
+        (d / "data/theorems_cert.json").write_text(json.dumps(tc))
+    tests.append(("thm2_old_L128_med_1p150_rejected", lambda: expect_fail(t_tamper_thm2_old_L128_med, lambda x: _verify_thm2(x, 1.16, 1.62, json.loads(gzip.decompress((x / "data/hpc_audit.json.gz").read_bytes()))))))
+
+    def t_tamper_thm3_exact_sk(d):
+        tc = json.loads((d / "data/theorems_cert.json").read_text())
+        tc["theorem_3"]["two_level_prob_at_d0p01_exact_sine_kernel"]["goe_over_poisson_at_d0p01"] = "0.010541"
+        (d / "data/theorems_cert.json").write_text(json.dumps(tc))
+    tests.append(("thm3_surmise_as_exact_rejected", lambda: expect_fail(t_tamper_thm3_exact_sk, lambda x: _verify_thm3(x, json.loads(gzip.decompress((x / "data/hpc_audit.json.gz").read_bytes()))))))
+
+    def t_tamper_stale_summary_mc(d):
+        s = json.loads((d / "summary.json").read_text())
+        s["thm3_goe_P_d1d2_lt_0p05_mc"] = "0.000275"
+        (d / "summary.json").write_text(json.dumps(s))
+    tests.append(("stale_summary_goe_mc_rejected", lambda: expect_fail(t_tamper_stale_summary_mc, lambda x: _verify_summary_and_docstring(x, json.loads(gzip.decompress((x / "data/hpc_audit.json.gz").read_bytes()))))))
+
     rejected = 0
     for name, fn in tests:
         ok = fn()
@@ -399,8 +477,11 @@ def main() -> int:
     sig_c, rse99 = _verify_thm2(ROOT, aa["iso_coh_mean"], aa["iso_inc_mean"], aa["hpc"])
     print(f"CHECK 4 thm2_stable_and_ratio_laws: PASS (sigma_C/rho={sig_c[:12]}, Euler F_Y(1)=1/2 < 1e-35, N2048 relSE_p99={rse99})")
 
-    goe_rat = _verify_thm3(ROOT, aa["hpc"])
-    print(f"CHECK 5 thm3_external_point_vs_level_repulsion: PASS (single-level ~2*delta invariant; GOE/Poisson d=0.01={goe_rat})")
+    goe_ws, goe_sk = _verify_thm3(ROOT, aa["hpc"])
+    print(f"CHECK 5 thm3_external_point_vs_level_repulsion: PASS (single-level ~2*delta invariant; GOE/Poisson d=0.01 ws={goe_ws} exact_sk={goe_sk})")
+
+    _verify_summary_and_docstring(ROOT, aa["hpc"])
+    print("CHECK 5b summary_mc_sync_and_docstring: PASS (summary.json matches hpc_audit.json.gz; solve_fixed.py scope accurate)")
 
     n_meier, n_df2, n_df26, r_exp = _verify_thm4(ROOT)
     print(f"CHECK 6 thm4_primary_sources_and_df2026_audit: PASS (PF2010 106 exc, Meier2019 {n_meier}, DF2025 TabII {n_df2}, DF2026 {n_df26} cand, R_exp={r_exp})")

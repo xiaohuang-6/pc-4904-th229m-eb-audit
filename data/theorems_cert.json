@@ -88,13 +88,20 @@
       "p99": "4699.92563551748"
     },
     "ibp_finite_window_identity_err": "0.0",
-    "truncation_variance_coeff_2Em2": "0.6111111111111111",
+    "fixed_L_cf_formula": "(1 - psi_L(t)/L)^L",
+    "fixed_L_t2_coeff_in_neg_log_cf": "0.03125066499851045",
+    "poissonized_truncation_variance_coeff_2Em2": "0.6111111111111111",
     "finite_L_med_coh_gil_pelaez_over_rho2": {
-      "L128": "1.1499789",
-      "L512": "1.1571982",
-      "L2048": "1.1590029"
+      "L128": "1.159204",
+      "L512": "1.159596",
+      "L2048": "1.1596892"
     },
-    "finite_L_note": "Gil-Pelaez composite Simpson inversion on [0, 9.0] (h=0.5; tail exp(-9*1.077)~6e-5)",
+    "finite_L_med_coh_poisson_contrast_over_rho2": {
+      "L128": "1.1501679",
+      "L512": "1.1573317",
+      "L2048": "1.1591228"
+    },
+    "finite_L_note": "Fixed-L Gil-Pelaez inversion of (1 - psi_L(s)/L)^L on [0, 12.0] (h=0.25, composite Simpson; tail ~2.4e-6)",
     "mean_asymp_coeff_rho_over_gamma": "1.919862177193763",
     "mean_over_med_coeff_inv_rho_gamma": "1.655451919564930",
     "exact_finite_L_means": {
@@ -110,6 +117,7 @@
       "p95": "1404.39919406099",
       "p99": "71270.5334355143"
     },
+    "overlapping_F22_conditions": "gamma*rho >> 1 AND error/gamma >> 1",
     "overlapping_F22_pert_over_coh_minus1_quantiles": {
       "p5": "-0.947368421052632",
       "p25": "-0.666666666666667",
@@ -117,6 +125,10 @@
       "p75": "2.0",
       "p95": "18.0",
       "p99": "98.0"
+    },
+    "overlapping_finite_err_over_gamma_0p2_check": {
+      "correlation_r": "0.9640405236",
+      "p99_pert_over_coh_minus1_exact": "7.736966474"
     },
     "arch_N2048_rel_SE_coh_quantiles": {
       "p5": "0.19343242",
@@ -132,17 +144,27 @@
     "two_level_leading_coeff_poisson": "2.0",
     "two_level_leading_coeff_goe_surmise": "2.0943951023932",
     "two_level_leading_coeff_gue_surmise": "4.32303716873974",
+    "two_level_leading_coeff_goe_sine_kernel_exact": "2.1932454224643",
+    "two_level_leading_coeff_gue_sine_kernel_exact": "4.3864908449286",
     "two_level_check_rel_err_d1e3": {
       "poisson": "0.000666333",
-      "goe": "9.42477e-7",
-      "gue": "2.03718e-6"
+      "goe_surmise": "9.42477e-7",
+      "gue_surmise": "2.03718e-6"
     },
-    "two_level_prob_at_d0p01": {
+    "two_level_prob_at_d0p01_wigner_surmise": {
       "poisson": "0.0001986733068",
-      "goe": "2.094197725e-6",
-      "gue": "4.322156607e-8",
-      "goe_over_poisson": "0.01054091141",
-      "gue_over_poisson": "0.0002175509472"
+      "goe_surmise": "2.094197725e-6",
+      "gue_surmise": "4.322156607e-8",
+      "goe_surmise_over_poisson": "0.01054091141",
+      "gue_surmise_over_poisson": "0.0002175509472"
+    },
+    "two_level_prob_at_d0p01_exact_sine_kernel": {
+      "poisson_exact": "0.0001986733068",
+      "goe_exact_expected_pairs": "2.192985735e-6",
+      "gue_exact_expected_pairs": "4.385567402e-8",
+      "goe_over_poisson_leading_pi2_d_over_9": "0.01096622711",
+      "goe_over_poisson_at_d0p01": "0.01103814987",
+      "gue_over_poisson_at_d0p01": "0.0002207426591"
     }
   },
   "theorem_4": {

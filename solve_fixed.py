@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""Repaired electronic-bridge (EB) resonance ensemble & real-spectrum solver for PC-4904.
+"""Synthetic-ensemble and archive-replay script for PC-4904.
 
-Fixes physical, statistical, and numerical defects identified in archive/solve.py:
+Scope note: This script implements (a) the corrected incoherent-over-J_n synthetic
+resonance ensemble (--mode fixed_single) and (b) exact seed-for-seed archive replay
+(--mode archive_replay_shard). It is NOT a first-principles Th+ electronic-structure
+solver and does NOT implement real-spectrum sampling, a Porsev-Flambaum R_n bootstrap,
+GOE/GUE sweeps (see run_hpc_audit.py), or sums over multiple odd-parity final states.
+
+Changes relative to archive/solve.py:
   1. Angular-momentum coherence: distinct intermediate total angular momenta J_n
      are summed INCOHERENTLY in G_1^{(1)} (Wigner-Eckart + 3j orthogonality,
      arXiv:0911.3690 Eq. (G1)), never coherently across different J_n.
-  2. Spin-degeneracy, phase-space, and final-state factors: includes 1/[3(2J_i+1)]
-     (= 1/12 for J_i = 3/2), (omega_f / omega_N)^3, and optional sum over final states f.
+  2. Single-final-state prefactor option: optional constant 1/[3(2J_i+1)] (= 1/12
+     for J_i = 3/2) times (omega_f / omega_N)^3 for one specified transition energy.
   3. Per-channel level density: treats rho_J explicitly per J_n channel rather than
      implicitly diluting rho -> rho/3 in a single mixed pool.
   4. Adaptive finite-window scaling: W = max(L/rho_J, 8*error, 1000*gamma) (or fixed L
-     when testing finite-window convergence) to prevent boundary leakage.
-  5. Optional GOE/GUE unfolded spectra and empirical Porsev-Flambaum (2010) R_n bootstrap.
-  6. Experimental ratio normalization: uses R_exp = lambda_{m,1+}/lambda_gamma from
-     arXiv:2610.31009v1 (1.50(26) s^-1 / 5.1(15)e-4 s^-1 = 2.9(10)e3) with propagated
-     uncertainty rather than bare hardcoded 2899.
-  7. Exact archive-replay mode (--mode archive_replay) reproducing archive/solve.py
+     when testing finite-window convergence) to reduce boundary leakage.
+  5. Experimental ratio normalization: uses nominal R_exp = lambda_{m,1+}/lambda_gamma
+     from arXiv:2610.31009v1 (1.50(26) s^-1 / 5.1(15)e-4 s^-1 = 2941.18 +/- 1004.10)
+     rather than bare hardcoded 2899 (full ratio MC is in run_hpc_audit.py).
+  6. Exact archive-replay mode (--mode archive_replay_shard) reproducing archive/solve.py
      seed-for-seed for forensic verification.
 """
 from __future__ import annotations
@@ -201,7 +206,7 @@ def _goe_unfold_bulk(n_mat: int, n_trials: int, rng: np.random.Generator, kind: 
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Repaired EB resonance solver for PC-4904")
+    ap = argparse.ArgumentParser(description="Synthetic-ensemble & archive-replay script for PC-4904")
     ap.add_argument("--mode", choices=["fixed_single", "archive_replay_shard"], default="fixed_single")
     ap.add_argument("--task-id", type=int, default=0)
     ap.add_argument("--rho", type=float, default=100.0)
